@@ -17,7 +17,6 @@
     <path d="M224 257h12v10h-12zm7 57h12v10h-12zm-4 118h12v10h-12zm-84 91h12v10h-12zm891-282h12v10h-12zm4 73h12v10h-12zm-2 128h12v10h-12zm-29 74h12v10h-12z" fill="#1e1e1e" transform="translate(0 -5)"/>
   </g>
   <g fill="none" stroke="#7b9a62" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M184 151h-11q-15 0-15 15v20q0 13-14 16 14 3 14 16v20q0 15 15 15h11" stroke-width="2" opacity=".55"/>
     <path d="M197 157h8m-8 9h15m-15 9h8M59 316h24m-24 10h13m-13 10h31" stroke-width="2" opacity=".25"/>
     <path d="M1102 177h-15v116h15m93-116h15v116h-15" stroke-width="2" opacity=".47"/>
     <path d="M1110 202h25m12 0h30m-67 16h36m12 0h19m-67 16h16m12 0h39m-67 16h29m12 0h26m-67 16h31m12 0h24" stroke-width="2" opacity=".34"/>
