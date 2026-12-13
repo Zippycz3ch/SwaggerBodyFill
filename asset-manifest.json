@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/SwaggerBodyFill/static/css/main.230d1084.css",
+    "main.js": "/SwaggerBodyFill/static/js/main.89b45d50.js",
+    "static/js/206.01f41ed7.chunk.js": "/SwaggerBodyFill/static/js/206.01f41ed7.chunk.js",
+    "static/media/json-background.svg": "/SwaggerBodyFill/static/media/json-background.817e2c0786e8f6a89f77.svg",
+    "index.html": "/SwaggerBodyFill/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.230d1084.css",
+    "static/js/main.89b45d50.js"
+  ]
+}
