@@ -24,3 +24,20 @@ test('replaces the starter examples when the user generates from their own reque
   expect(screen.queryByText('sampleField')).not.toBeInTheDocument();
   expect(screen.getAllByText('customField')).toHaveLength(6);
 });
+
+test('copies an example when the Clipboard API is unavailable (plain HTTP)', async () => {
+  const originalClipboard = navigator.clipboard;
+  Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+  document.execCommand = jest.fn(() => true);
+
+  try {
+    render(<App />);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Copy' })[0]);
+
+    expect(document.execCommand).toHaveBeenCalledWith('copy');
+    expect(await screen.findByRole('button', { name: 'Copied!' })).toBeInTheDocument();
+  } finally {
+    Object.defineProperty(navigator, 'clipboard', { value: originalClipboard, configurable: true });
+    delete document.execCommand;
+  }
+});
