@@ -4,6 +4,7 @@
   flex-direction: column;
   align-items: center;
   padding: 20px;
+  box-sizing: border-box;
   background-color: #1e1e1e;
   background-image:
     radial-gradient(rgba(224, 224, 224, 0.04) 1px, transparent 1px),
