@@ -9,7 +9,7 @@ export function nonValidGenerateBodies(template) {
       case 'number':
         return faker.lorem.words(); // String instead of number
       case 'string':
-        return faker.datatype.number(); // Number instead of string
+        return faker.number.int(); // Number instead of string
       case 'boolean':
         return faker.lorem.sentence(); // String instead of boolean
       case 'object':

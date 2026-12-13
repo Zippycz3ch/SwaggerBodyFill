@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920">
+  <defs>
+    <linearGradient id="trace" gradientUnits="userSpaceOnUse" x2="0" y2="920">
+      <stop stop-color="#7b9a62" stop-opacity=".28"/>
+      <stop offset=".35" stop-color="#7b9a62" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#7b9a62" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#trace)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 0v113l22 22h45v82l23 23v131l-21 21H69v55l-16 16H33v381"/>
+    <path d="M59 0v98l16 16h65l21 21v92l30 30h39"/>
+    <path d="M123 293h52l21 21h41m-135 78 21 21h50l19 19h41M33 497h39l26 26h51"/>
+    <path d="M1247 0v105l-27 27h-76l-29 29v58l-22 22h-53"/>
+    <path d="M1265 77v81l-17 17v218l-30 30h-61l-19 19h-96"/>
+    <path d="M1248 317h-33l-20 20h-83l-23-23h-45m51 128v48l-26 26h-56m205-93v87l28 28v283"/>
+    <path d="M33 561h70l27 27h73m1043-34h-57l-28 28h-65"/>
+    <path d="M224 257h12v10h-12zm7 57h12v10h-12zm-4 118h12v10h-12zm-84 91h12v10h-12zm891-282h12v10h-12zm4 73h12v10h-12zm-2 128h12v10h-12zm-29 74h12v10h-12z" fill="#1e1e1e" transform="translate(0 -5)"/>
+  </g>
+  <g fill="none" stroke="#7b9a62" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M184 151h-11q-15 0-15 15v20q0 13-14 16 14 3 14 16v20q0 15 15 15h11" stroke-width="2" opacity=".55"/>
+    <path d="M197 157h8m-8 9h15m-15 9h8M59 316h24m-24 10h13m-13 10h31" stroke-width="2" opacity=".25"/>
+    <path d="M1102 177h-15v116h15m93-116h15v116h-15" stroke-width="2" opacity=".47"/>
+    <path d="M1110 202h25m12 0h30m-67 16h36m12 0h19m-67 16h16m12 0h39m-67 16h29m12 0h26m-67 16h31m12 0h24" stroke-width="2" opacity=".34"/>
+    <path d="M1161 367h35m-35 10h20m-20 10h28M121 464h27m-27 10h39m-39 10h14" stroke-width="2" opacity=".26"/>
+  </g>
+  <g fill="#7b9a62" opacity=".58">
+    <path d="m100 130 5 5-5 5-5-5zm23 158 5 5-5 5-5-5zm-21 99 5 5-5 5-5-5zm1013-231 5 5-5 5-5-5zm133 156 5 5-5 5-5-5zm-153 125 5 5-5 5-5-5z"/>
+  </g>
+</svg>

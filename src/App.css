@@ -5,9 +5,37 @@
   align-items: center;
   padding: 20px;
   background-color: #1e1e1e;
+  background-image:
+    radial-gradient(rgba(224, 224, 224, 0.04) 1px, transparent 1px),
+    url('./json-background.svg'),
+    linear-gradient(135deg, rgba(123, 154, 98, 0.12), transparent 38% 66%, rgba(123, 154, 98, 0.08));
+  background-size: 28px 28px, max(100%, 640px) auto, 100% 100%;
+  background-position: 0 0, center top, center;
+  background-repeat: repeat, no-repeat, no-repeat;
   color: #e0e0e0;
   min-height: 100vh;
   font-family: 'Arial', sans-serif;
+  isolation: isolate;
+}
+
+.app::before {
+  content: '{ }' / '';
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  right: 3vw;
+  bottom: -0.22em;
+  color: transparent;
+  font: 700 clamp(18rem, 42vw, 40rem)/1 'Courier New', monospace;
+  letter-spacing: -0.28em;
+  -webkit-text-stroke: 1px rgba(123, 154, 98, 0.24);
+  transform: rotate(-10deg);
+}
+
+@media (max-width: 700px) {
+  .app {
+    background-position: 0 0, left -50px top, center;
+  }
 }
 
 textarea::placeholder {
@@ -16,21 +44,27 @@ textarea::placeholder {
   font-style: italic;
 }
 
-textarea {
-  margin-bottom: 10px;
-  margin-top: 20px; /* Sufficient space above the textarea */
+.input-window {
+  position: relative;
+  width: calc(90% + 34px);
+  max-width: 634px;
+  margin: 20px 0 10px;
+}
+
+.input-window textarea {
+  display: block;
+  box-sizing: border-box;
   font-family: 'Courier New', Courier, monospace;
-  width: 90%;
-  max-width: 600px;
+  width: 100%;
   background-color: #272822;
   color: #e0e0e0;
   border: 2px solid #444;
-  padding: 15px;
+  padding: 15px 40px 15px 15px;
   border-radius: 10px;
   resize: none;
   line-height: 1.6;
-  height: 200px; /* Fixed height set to 200px */
-  overflow-y: auto; /* Allows scrolling vertically */
+  height: 234px;
+  overflow-y: auto;
 }
 
 textarea::-webkit-scrollbar,
@@ -53,6 +87,42 @@ button {
 
 button:hover {
   transform: scale(1.05);
+}
+
+.input-info {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.input-tooltip {
+  visibility: hidden;
+  position: absolute;
+  top: 34px;
+  right: 10px;
+  z-index: 1;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(260px, calc(100% - 20px));
+  padding: 8px 10px;
+  border: 1px solid #444;
+  border-radius: 5px;
+  background-color: #272822;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.input-info:hover + .input-tooltip,
+.input-info:focus + .input-tooltip,
+.input-tooltip:hover {
+  visibility: visible;
 }
 
 /* Output Grid Layout */
@@ -120,6 +190,53 @@ button:hover {
 .button-container {
   display: flex;
   justify-content: start;
+}
+
+@property --randomize-gleam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.randomize-button {
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 0 12px rgba(123, 154, 98, 0.4);
+}
+
+.randomize-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  background:
+    linear-gradient(#7b9a62, #7b9a62) padding-box,
+    conic-gradient(
+      from var(--randomize-gleam-angle),
+      #7b9a62 0deg 285deg,
+      rgba(255, 255, 255, 0.45) 310deg,
+      #fff 325deg,
+      rgba(255, 255, 255, 0.45) 340deg,
+      #7b9a62 360deg
+    ) border-box;
+  pointer-events: none;
+}
+
+.randomize-dice {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .randomize-button::before {
+    animation: randomize-gleam 3.2s linear infinite;
+  }
+}
+
+@keyframes randomize-gleam {
+  to { --randomize-gleam-angle: 1turn; }
 }
 
 .scrollable-content {

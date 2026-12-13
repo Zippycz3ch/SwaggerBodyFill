@@ -8,7 +8,7 @@ export function generateBodies(template) {
     for (let fmt of formats) {
       const parsedDate = parse(dateStr, fmt, new Date());
       if (isValid(parsedDate)) {
-        return format(faker.date.soon(90), fmt);
+        return format(faker.date.soon({ days: 90 }), fmt);
       }
     }
     return dateStr;
@@ -20,11 +20,11 @@ export function generateBodies(template) {
       let newValue;
       if (Number.isInteger(value)) {
         do {
-          newValue = faker.datatype.number({ min: 1, max: 100 });
+          newValue = faker.number.int({ min: 1, max: 100 });
         } while (newValue === value);
       } else {
         do {
-          newValue = parseFloat((faker.datatype.number({ min: 1, max: 100 }) + Math.random()).toFixed(2));
+          newValue = parseFloat((faker.number.int({ min: 1, max: 100 }) + Math.random()).toFixed(2));
         } while (newValue === value);
       }
       return newValue;
@@ -43,7 +43,7 @@ export function generateBodies(template) {
         return mutateValue(value, key);
       }
     } else if (Array.isArray(value)) {
-      const length = isFirstOutput ? value.length : faker.datatype.number({ min: 1, max: value.length * 2 });
+      const length = isFirstOutput ? value.length : faker.number.int({ min: 1, max: value.length * 2 });
       return Array.from({ length }, () => generateValue(value[0], key, isFirstOutput));
     } else if (typeof value === 'object' && value !== null) {
       return Object.keys(value).reduce((obj, currentKey) => {
@@ -66,15 +66,3 @@ export function generateBodies(template) {
     return [];
   }
 }
-
-// Example usage
-const input = {
-  "name": "Alice",
-  "age": 25,
-  "city": "New York",
-  "birthDate": "1997-08-20",
-  "salary": 55.75,  // Example of a float value
-  "photoUrl": "https://example.com/alice.jpg"
-};
-
-console.log(generateBodies(input));

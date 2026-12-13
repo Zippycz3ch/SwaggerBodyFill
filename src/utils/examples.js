@@ -1,4 +1,4 @@
-const examples = [
+export const examples = [
   // Example 1
   JSON.stringify({"name": "John", "age": 30, "birthDate": "1992-05-15", "isStudent": false, "height": 6.1}, null, 2),
 
@@ -87,7 +87,7 @@ const examples = [
   JSON.stringify({"game": "Chess", "players": 2, "duration": "30-60 minutes", "isStrategy": true, "complexity": 7.9}, null, 2),
 
   // Example 30
-  JSON.stringify({"game": "Monopoly", "players": 2-6, "duration": "1-3 hours", "isStrategy": false, "complexity": 5.2}, null, 2),
+  JSON.stringify({"game": "Monopoly", "players": 4, "duration": "1-3 hours", "isStrategy": false, "complexity": 5.2}, null, 2),
 
   // Example 31
   JSON.stringify({"username": "user123", "email": "user123@example.com", "password": "password123", "isActive": true, "priority": 3.5}, null, 2),
@@ -135,7 +135,143 @@ const examples = [
   JSON.stringify({"name": "Mark", "age": 35, "occupation": "Engineer", "salary": 85_000.0, "isEmployed": true, "jobSatisfaction": 7.9}, null, 2),
 
   // Example 46
-  JSON.stringify({"name": "Emily", "age": 28, "occupation": "Teacher", "salary": 60_000.0, "isEmployed": false, "jobSatisfaction": 6.2}, null, 2)
+  JSON.stringify({"name": "Emily", "age": 28, "occupation": "Teacher", "salary": 60_000.0, "isEmployed": false, "jobSatisfaction": 6.2}, null, 2),
+
+  JSON.stringify({
+    "orderId": "ord-2048",
+    "customer": { "id": "cus-318", "email": "customer@example.com" },
+    "items": [
+      { "productId": "sku-11", "quantity": 2, "unitPrice": 24.5 },
+      { "productId": "sku-27", "quantity": 1, "unitPrice": 12.0 }
+    ],
+    "shippingAddress": { "city": "Portland", "country": "US", "postalCode": "97201" },
+    "tags": ["gift", "priority"]
+  }, null, 2),
+
+  JSON.stringify({
+    "query": "wireless headphones",
+    "page": 2,
+    "pageSize": 20,
+    "sort": { "field": "createdAt", "direction": "desc" },
+    "filters": { "status": ["active", "pending"], "minPrice": 10, "maxPrice": 250 }
+  }, null, 2),
+
+  JSON.stringify({
+    "eventId": "evt-73a1",
+    "eventType": "invoice.paid",
+    "createdAt": "2024-06-18T10:30:00Z",
+    "data": {
+      "invoice": { "id": "inv-992", "amountDue": 84.5, "currency": "USD" },
+      "customer": { "id": "cus-120", "email": "billing@example.com" }
+    },
+    "deliveryAttempts": 1
+  }, null, 2),
+
+  JSON.stringify({
+    "ticket": {
+      "subject": "Unable to update profile",
+      "priority": "normal",
+      "requester": { "id": 418, "name": "Taylor" },
+      "messages": [
+        { "sender": "customer", "body": "The save button does not respond.", "sentAt": "2024-06-18T09:10:00Z" },
+        { "sender": "agent", "body": "Could you try again in a private window?", "sentAt": "2024-06-18T09:24:00Z" }
+      ],
+      "labels": ["account", "web"]
+    }
+  }, null, 2),
+
+  JSON.stringify({
+    "reportId": "rpt-501",
+    "period": { "from": "2024-06-01", "to": "2024-06-07" },
+    "metrics": [
+      { "name": "requests", "unit": "count", "values": [120, 132, 98, 141] },
+      { "name": "latency", "unit": "ms", "values": [84.2, 91.5, 76.8, 88.1] }
+    ],
+    "dimensions": { "region": "eu-west", "environment": "production" }
+  }, null, 2),
+
+  JSON.stringify({
+    "deviceId": "dev-8c12",
+    "model": "sensor-v3",
+    "isOnline": true,
+    "location": { "site": "north-warehouse", "coordinates": { "latitude": 45.52, "longitude": -122.68 } },
+    "readings": [
+      { "type": "temperature", "value": 21.4, "unit": "celsius" },
+      { "type": "humidity", "value": 42.0, "unit": "percent" }
+    ],
+    "firmware": { "version": "3.8.1", "updateAvailable": false }
+  }, null, 2),
+
+  JSON.stringify({
+    "subscriptionId": "sub-174",
+    "plan": { "code": "team-monthly", "seats": 12, "pricePerSeat": 18.0 },
+    "billing": { "interval": "month", "nextInvoiceDate": "2024-07-01", "currency": "USD" },
+    "features": ["audit-log", "sso", "shared-projects"],
+    "status": "active"
+  }, null, 2),
+
+  JSON.stringify({
+    "policyName": "project-editor",
+    "enabled": true,
+    "rules": [
+      { "resource": "project", "actions": ["read", "update"], "effect": "allow" },
+      { "resource": "billing", "actions": ["read"], "effect": "deny" }
+    ],
+    "conditions": { "teamId": "team-22", "requiresMfa": true }
+  }, null, 2),
+
+  JSON.stringify({
+    "jobId": "job-22",
+    "status": "scheduled",
+    "schedule": { "cron": "0 9 * * 1-5", "timeZone": "America/Los_Angeles" },
+    "steps": [
+      { "name": "fetch-data", "retryCount": 2, "enabled": true },
+      { "name": "send-summary", "retryCount": 1, "enabled": true }
+    ],
+    "notify": { "channels": ["email", "webhook"], "onFailure": true }
+  }, null, 2),
+
+  JSON.stringify({
+    "cartId": "cart-640",
+    "currency": "EUR",
+    "lines": [
+      { "sku": "chair-4", "quantity": 2, "price": 79.9, "options": { "color": "forest", "material": "oak" } },
+      { "sku": "lamp-2", "quantity": 1, "price": 34.0, "options": { "color": "sand", "material": "steel" } }
+    ],
+    "discounts": [{ "code": "WELCOME", "amount": 10.0 }],
+    "subtotal": 193.8,
+    "total": 183.8
+  }, null, 2),
+
+  JSON.stringify({
+    "searchId": "nearby-91",
+    "center": { "latitude": 37.7749, "longitude": -122.4194 },
+    "radiusKm": 8,
+    "categories": ["cafe", "bookshop"],
+    "results": [
+      { "placeId": "pl-18", "name": "Harbor Books", "distanceKm": 1.4, "openNow": true },
+      { "placeId": "pl-29", "name": "Juniper Cafe", "distanceKm": 2.1, "openNow": false }
+    ]
+  }, null, 2),
+
+  JSON.stringify({
+    "flags": [
+      { "key": "new-dashboard", "enabled": true, "rollout": { "percentage": 25, "groups": ["beta"] } },
+      { "key": "compact-nav", "enabled": false, "rollout": { "percentage": 0, "groups": ["general"] } }
+    ],
+    "environment": "staging",
+    "updatedBy": { "id": "usr-08", "role": "admin" }
+  }, null, 2),
+
+  JSON.stringify({
+    "batchId": "batch-770",
+    "mode": "upsert",
+    "records": [
+      { "externalId": "ext-100", "attributes": { "department": "design", "level": 3 } },
+      { "externalId": "ext-101", "attributes": { "department": "support", "level": 2 } }
+    ],
+    "options": { "validateOnly": false, "notifyOnComplete": true }
+  }, null, 2)
 ];
 
 // Function to get a random example

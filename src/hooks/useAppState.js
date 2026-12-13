@@ -3,15 +3,30 @@ import { generateBodies } from '../utils/generateBodies';
 import { nonValidGenerateBodies } from '../utils/nonvalidgenerateBodies';
 import { getRandomExample } from '../utils/randomExample';
 
-export function useAppState() {
-  const [state, setState] = useState({
-    input: '',
-    outputs: [],
-    error: null,
-    copiedIndex: null,
-  });
+function generateForInput(input) {
+  if (!input.trim()) {
+    return { error: 'Input cannot be empty.' };
+  }
 
-  const placeholder = getRandomExample(); 
+  try {
+    const jsonData = JSON.parse(input);
+    const validOutputs = generateBodies(jsonData).map(body => ({ type: 'valid', data: body }));
+    const nonValidOutputs = Array(2).fill().map(() => ({ type: 'non-valid', data: nonValidGenerateBodies(jsonData) }));
+
+    return { input, outputs: [...validOutputs, ...nonValidOutputs], error: null };
+  } catch (e) {
+    return { error: `Invalid JSON: ${e.message}` };
+  }
+}
+
+export function useAppState() {
+  const placeholder = getRandomExample();
+  const [state, setState] = useState(() => ({
+    input: placeholder,
+    outputs: [],
+    copiedIndex: null,
+    ...generateForInput(placeholder),
+  }));
 
   const updateInput = (input) => {
     setState(prevState => ({
@@ -21,25 +36,8 @@ export function useAppState() {
   };
 
   const handleGenerate = (input) => {
-    if (!input.trim()) {
-      setState(prevState => ({ ...prevState, error: 'Input cannot be empty.' }));
-      return;
-    }
-
-    try {
-      const jsonData = JSON.parse(input);
-      const validOutputs = generateBodies(jsonData).map(body => ({ type: 'valid', data: body }));
-      const nonValidOutputs = Array(2).fill().map(() => ({ type: 'non-valid', data: nonValidGenerateBodies(jsonData) }));
-
-      setState({
-        ...state,
-        input,
-        outputs: [...validOutputs, ...nonValidOutputs],
-        error: null,
-      });
-    } catch (e) {
-      setState(prevState => ({ ...prevState, error: `Invalid JSON: ${e.message}` }));
-    }
+    const result = generateForInput(input);
+    setState(prevState => ({ ...prevState, ...result }));
   };
 
   const handleRandom = () => {
